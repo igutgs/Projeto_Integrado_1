@@ -1,6 +1,6 @@
-CREATE DATABASE strongFitAcademia;
+/*CREATE DATABASE strongFitAcademia;
 USE strongFitAcademia;
-
+*/
 
 -- Tabela aluno 
 CREATE TABLE Aluno (

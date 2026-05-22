@@ -1,6 +1,6 @@
 # 🗄️ Configurar Oracle SQL Developer para Rodar o Banco
 
-## 📥 Passo 1: Baixar e Instalar Oracle SQL Developer
+## 📥 Passo 1: Baixar e Instalar Oracle SQL Developer e abrir as tabelas
 
 ### 1.1 - Download
 - Acesse: https://www.oracle.com/tools/downloads/sqldev-downloads.html
@@ -30,7 +30,7 @@ Se **ainda não tem Oracle instalado**, instale:
 3. Preencha com estas credenciais:
    - **Connection Name**: `Academia`
    - **Username**: `system`
-   - **Password**: `Walle`
+   - **Password**: `sua_senha`
    - **Hostname**: `localhost`
    - **Port**: `1521`
    - **SID**: `XE`
@@ -46,7 +46,7 @@ Se **ainda não tem Oracle instalado**, instale:
 ### Abrir e Executar o arquivo `.sql`
 
 1. Em SQL Developer, vá para: **File** → **Open**
-2. Selecione: CAMINH0 DA SUA TABELA (bancoS.sql)
+2. Selecione: CAMINHO DA SUA TABELA (bancoS.sql)
 3. Clique em **Open**
 4. O arquivo aparecerá na aba
 5. Pressione **Ctrl + Enter** ou clique no botão ▶️ (Execute)
