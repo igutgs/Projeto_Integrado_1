@@ -44,6 +44,8 @@ Espere até terminar. Você verá muitas linhas sendo instaladas.
 
 #### 3.2 - Conectar ao Oracle (ex: SQL*Plus)
 
+> **💡 Dica**: Se preferir uma interface visual, use **Oracle SQL Developer**. Veja o guia completo em [ORACLE_SQL_DEVELOPER.md](ORACLE_SQL_DEVELOPER.md)
+
 No terminal (ou no SQL Developer) conecte com um usuário com privilégios para criar objetos, por exemplo:
 ```bash
 sqlplus system@localhost/XEPDB1
@@ -108,16 +110,7 @@ No terminal (na pasta Projeto_Integrado_1), execute:
 node index.js
 ```
 
-Você deve ver estas mensnovamente
-
-### ❌ Erro: "Erro ao conectar ao banco de dados"
-**Solução**: 
-1. Verifique se MySQL está rodando
-2. Verifique as credenciais em `config/db.js`
-3. Verifique se o banco `strongFitAcademia` foi criado
-
-### ❌ Erro: "EADDRINUSE: address already in use :::3000"
-**Solução**: A porta 3000 jagens:
+Você deve ver estas mensagens:
 ```
 Servidor rodando na porta 3000
 Acesse: http://localhost:3000
@@ -157,8 +150,10 @@ Abra o seu navegador e acesse:
 - Defina `ORACLE_CLIENT_LIB_DIR` apontando para a pasta do Instant Client antes de instalar se necessário.
 - Consulte: https://oracle.github.io/node-oracledb/INSTALL.html
 
-### ❌ A página não carrega
-**Solução**: Verifique se o servidor está rodando no terminal (`node index.js`) e se as variáveis de ambiente estão definidas
+### ❌ Erro: "EADDRINUSE: address already in use :::3000"
+**Solução**: A porta 3000 já está em uso. Opções:
+1. Feche a aplicação anterior rodando na porta 3000
+2. Ou inicie em outra porta: `PORT=3001 node index.js`
 
 ---
 
@@ -196,8 +191,7 @@ Antes de começar, verifique:
 
 - [ ] Node.js instalado? `node --version`
 - [ ] npm instalado? `npm --version`
-- [ ] MySQL instalado e rodando?
- - [ ] Oracle Database e Instant Client instalados e configurados?
+- [ ] Oracle Database e Instant Client instalados e configurados?
 - [ ] Pasta `Projeto_Integrado_1` aberta no terminal?
 - [ ] `npm install` foi executado com sucesso?
 - [ ] Banco de dados `strongFitAcademia` criado?
@@ -269,15 +263,21 @@ cd C:\Users\MASTER\Documents\GitHub\Projeto_Integrado_1
 # 2. Instalar dependências
 npm install
 
-# 3. Criar banco (no MySQL):
-# CREATE DATABASE strongFitAcademia;
-# USE strongFitAcademia;
-# [colar conteúdo de database/banco.sql]
+# 3. Criar banco (no Oracle SQL*Plus ou SQL Developer):
+# Conecte com: sqlplus system@localhost/XEPDB1
+# Ou crie um usuário: CREATE USER app_user IDENTIFIED BY senha;
+# Execute: @C:\caminho\para\database\banco.sql
 
-# 4. Iniciar servidor
+# 4. Configurar variáveis de ambiente (PowerShell):
+$env:DB_USER = "app_user"
+$env:DB_PASS = "sua_senha"
+$env:DB_CONNECT = "localhost/XEPDB1"
+$env:ORACLE_CLIENT_LIB_DIR = "C:\instantclient_21_9"
+
+# 5. Iniciar servidor
 node index.js
 
-# 5. Acessar
+# 6. Acessar
 # http://localhost:3000
 ```
 
