@@ -11,7 +11,9 @@ const { getConnection, oracledb } = require('./db');
 async function findOne({ where }) {
     if (!where) return null;
 
+    const allowed = ['email', 'telefone', 'cpf', 'idAluno'];
     let key = Object.keys(where)[0];
+    if (!allowed.includes(key)) return null;
     let value = where[key];
 
     const col = key;

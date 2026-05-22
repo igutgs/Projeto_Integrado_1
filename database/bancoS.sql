@@ -6,7 +6,7 @@ USE strongFitAcademia;
 CREATE TABLE Aluno (
     idAluno NUMBER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     nome VARCHAR(150),
-    dataNas DATE,
+    data_nascimento DATE,
     cpf VARCHAR(14),
     rg VARCHAR(20),
     telefone VARCHAR(20),
@@ -15,8 +15,16 @@ CREATE TABLE Aluno (
     logradouro VARCHAR(100),
     numero VARCHAR(10),
     complemento VARCHAR(50),
+    bairro VARCHAR(100),
+    cidade VARCHAR(100),
+    uf VARCHAR(10),
     nivelTreino VARCHAR(50),
-    qtdTreino NUMBER
+    qtdTreino NUMBER,
+    senha VARCHAR(255),
+    altura VARCHAR(20),
+    peso VARCHAR(20),
+    tempo VARCHAR(50),
+    dias VARCHAR(50)
 );
 
 -- Tabela Treinador
@@ -68,8 +76,8 @@ CREATE TABLE ficha (
 -- inserts 
 -- aluno
 INSERT INTO Aluno
-(nome, dataNas, cpf, rg, telefone, email, cep, logradouro, numero, complemento, nivelTreino, qtdTreino)
-values('Fulana', to_date('2004-06-15', 'YYYY-MM-DD'), '123.456.789-00', '1234567', '11999999999', 'funala@gmmail.com', '00000-000', 'Rua Floral', '123', 'Casa','N2', 5);
+(nome, data_nascimento, cpf, rg, telefone, email, cep, logradouro, numero, complemento, bairro, cidade, uf, nivelTreino, qtdTreino, senha)
+values('Fulana', to_date('2004-06-15', 'YYYY-MM-DD'), '123.456.789-00', '1234567', '11999999999', 'fulana@gmmail.com', '00000-000', 'Rua Floral', '123', 'Casa', 'Centro', 'Cidade', 'UF', 'N2', 5, 'senha123');
 
 -- treinador 
 INSERT INTO Treinador
