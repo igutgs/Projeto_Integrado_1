@@ -25,6 +25,8 @@ const { ClasseUsuario, ClasseUsuarioLogin } = require('./models/ClasseUsuario');
 
     app.post('/cadastro-form', async function(req, res) {
         try {
+            console.log('BODY RECEBIDO:', JSON.stringify(req.body, null, 2))
+
             let objUsuario = new ClasseUsuario(
                 req.body.nome,
                 req.body.email,
@@ -102,7 +104,7 @@ const { ClasseUsuario, ClasseUsuarioLogin } = require('./models/ClasseUsuario');
                 bairro: objUsuario.bairro,
                 cidade: objUsuario.cidade,
                 uf: objUsuario.uf,
-                data_nascimento: objUsuario.data_nascimento,
+                data_nascimento: req.body.nascimento,
                 senha: objUsuario.getSenha(),
                 cpf: req.body.cpf,
                 rg: req.body.rg,
@@ -114,12 +116,12 @@ const { ClasseUsuario, ClasseUsuarioLogin } = require('./models/ClasseUsuario');
             }
 
             const novoUsuario = await Usuario.create(novoUsuarioData)
-            console.log('Usuário criado com sucesso:', novoUsuario.idAluno)
+            console.log('Usuário criado com sucesso, idAluno:', novoUsuario.idAluno)
             res.status(200).json({ mensagem: 'Usuário criado com sucesso!', redirect: '/login' });
 
         } catch (error) {
-            console.error('Erro ao cadastrar:', error)
-            res.status(500).json({mensagem: 'Erro ao cadastrar. Tente novamente.'})
+            console.error('ERRO /cadastro-form:', error.message)
+            res.status(500).json({mensagem: error.message})
         }
     })
 

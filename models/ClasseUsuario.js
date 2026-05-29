@@ -144,36 +144,41 @@ class ClasseUsuario {
 
     validarDataNascimento(){
 
-        function calcularIdade() {
-            let idade = dataAtual.getFullYear() - dataNascimento.getFullYear();
-            const mesAtual = dataAtual.getMonth();
-            const mesNasc = dataNascimento.getMonth();
-            const diaAtual = dataAtual.getDate();
-            const diaNasc = dataNascimento.getDate();
-
-            if (mesAtual < mesNasc || (mesAtual === mesNasc && diaAtual < diaNasc)) {
-                idade--;
-            }
-
-            return idade
-        }
-
-        let dataAtual = new Date()
-        let dataNascimento = new Date(this.data_nascimento)
-
-        let idade = calcularIdade()
-
         if (!this.data_nascimento || this.data_nascimento.trim().length === 0) {
+            console.log('ERRO: DATA NASCIMENTO VAZIA')
             return false
         }
+
+        // Evita problema de fuso UTC separando as partes da data
+        const partes = this.data_nascimento.split('-')
+        if (partes.length !== 3) {
+            console.log('ERRO: FORMATO DE DATA INVÁLIDO:', this.data_nascimento)
+            return false
+        }
+
+        const dataNascimento = new Date(Number(partes[0]), Number(partes[1]) - 1, Number(partes[2]))
+        const dataAtual = new Date()
 
         if (dataNascimento > dataAtual) {
+            console.log('ERRO: DATA NASCIMENTO NO FUTURO')
             return false
         }
 
+        let idade = dataAtual.getFullYear() - dataNascimento.getFullYear()
+        const mes = dataAtual.getMonth() - dataNascimento.getMonth()
+        if (mes < 0 || (mes === 0 && dataAtual.getDate() < dataNascimento.getDate())) {
+            idade--
+        }
+
+        console.log('IDADE CALCULADA:', idade)
+
         if (idade < 18) {
+            console.log('ERRO: MENOR DE 18 ANOS')
             return false
-        } else if (idade > 100) {
+        }
+
+        if (idade > 100) {
+            console.log('ERRO: IDADE ACIMA DE 100 ANOS')
             return false
         }
 
@@ -197,6 +202,10 @@ class ClasseUsuario {
     }
 
     validarNumero(){
+        if (!this.numero || this.numero.trim().length === 0) {
+            return false
+        }
+
         const caracteresInvalidos = ['!', '"', '#', '$', '%', '&', "'", '(', ')', '*', '+', ',', '-', '.', '/', ':', ';', '<', '=', '>', '?', '@', '[', '\\', ']', '^', '_', '`', '{', '|', '}', '~']
 
         for (let i = 0; i < this.numero.length; i++) {
@@ -205,14 +214,14 @@ class ClasseUsuario {
             }
         }
 
-        if (!this.numero || this.numero.trim().length === 0) {
-            return false
-        }
-
         return true
     }
 
     validarBairro(){
+        if (!this.bairro || this.bairro.trim().length === 0) {
+        return false
+        }
+
         const caracteresInvalidos = ['!', '"', '#', '$', '%', '&', "'", '(', ')', '*', '+', ',', '-', '.', '/', ':', ';', '<', '=', '>', '?', '@', '[', '\\', ']', '^', '_', '`', '{', '|', '}', '~']
 
         for (let i = 0; i < this.bairro.length; i++) {
@@ -220,14 +229,15 @@ class ClasseUsuario {
                 return false
             }
         }
-        if (!this.bairro || this.bairro.trim().length === 0) {
-        return false
-        }
-
+        
         return true
     }
 
     validarCidade(){
+        if (!this.cidade || this.cidade.trim().length === 0) {
+            return false
+        }
+
         const caracteresInvalidos = ['!', '"', '#', '$', '%', '&', "'", '(', ')', '*', '+', ',', '-', '.', '/', ':', ';', '<', '=', '>', '?', '@', '[', '\\', ']', '^', '_', '`', '{', '|', '}', '~']
 
         for (let i = 0; i < this.cidade.length; i++) {
@@ -236,24 +246,20 @@ class ClasseUsuario {
             }
         }
 
-        if (!this.cidade || this.cidade.trim().length === 0) {
-            return false
-        }
-
         return true
     }
 
     validarUF(){
+        if (!this.uf || this.uf.trim().length === 0) {
+            return false
+        }
+
         const caracteresInvalidos = ['!', '"', '#', '$', '%', '&', "'", '(', ')', '*', '+', ',', '-', '.', '/', ':', ';', '<', '=', '>', '?', '@', '[', '\\', ']', '^', '_', '`', '{', '|', '}', '~']
 
         for (let i = 0; i < this.uf.length; i++) {
             if (caracteresInvalidos.includes(this.uf[i])) {
                 return false
             }
-        }
-
-        if (!this.uf || this.uf.trim().length === 0) {
-            return false
         }
 
         return true
@@ -292,7 +298,7 @@ class ClasseUsuarioLogin extends ClasseUsuario {
             return false
         }
 
-        if (usuario.senha !== this.#senha) {
+        if (usuario.SENHA !== this.#senha) {
             return false
         }
 

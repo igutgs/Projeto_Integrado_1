@@ -1,11 +1,3 @@
-/**
- * Módulo de acesso ao banco Oracle para tabela Aluno
- * Fornece funções mínimas usadas pela aplicação:
- * - findOne({ where: { email } })
- * - findOne({ where: { telefone } })
- * - create(data)
- */
-
 const { getConnection, oracledb } = require('./db');
 
 async function findOne({ where }) {
@@ -16,8 +8,7 @@ async function findOne({ where }) {
     if (!allowed.includes(key)) return null;
     let value = where[key];
 
-    const col = key;
-    const sql = `SELECT * FROM Aluno WHERE ${col} = :v`;
+    const sql = `SELECT * FROM Aluno WHERE ${key} = :v`;
     let conn;
     try {
         conn = await getConnection();
@@ -32,24 +23,37 @@ async function findOne({ where }) {
 
 async function create(data) {
     const fields = [
-        'nome','data_nascimento','cpf','rg','telefone','email','cep','logradouro','numero',
-        'complemento','bairro','cidade','uf','nivelTreino','qtdTreino','altura','peso','tempo','dias','senha'
+        'nome','cpf','rg','telefone','email','cep','logradouro','numero','complemento','bairro','cidade','uf','nivelTreino','qtdTreino','altura','peso','tempo','dias','senha'
     ];
 
     const cols = [];
     const binds = {};
     const bindNames = [];
 
+    // Campos normais
     for (const f of fields) {
-        if (data[f] !== undefined) {
+        if (data[f] !== undefined && data[f] !== null && data[f] !== '') {
             cols.push(f);
-            const bname = f;
-            bindNames.push(':' + bname);
-            binds[bname] = data[f];
+            bindNames.push(':' + f);
+            binds[f] = data[f];
         }
     }
 
+    // Data de nascimento: inserida como literal no SQL usando TO_DATE
+    let sqlDataNasc = '';
+    if (data.data_nascimento) {
+        cols.push('data_nascimento');
+        // TO_DATE inline — sem bind, valor sanitizado (apenas dígitos e hífens)
+        const dataSanitizada = data.data_nascimento.replace(/[^0-9\-]/g, '');
+        sqlDataNasc = dataSanitizada;
+        bindNames.push(`TO_DATE('${dataSanitizada}', 'YYYY-MM-DD')`);
+    }
+
     const sql = `INSERT INTO Aluno (${cols.join(',')}) VALUES (${bindNames.join(',')}) RETURNING idAluno INTO :id`;
+
+    console.log('SQL GERADO:', sql);
+    console.log('BINDS:', JSON.stringify(binds));
+
     let conn;
     try {
         conn = await getConnection();
@@ -64,7 +68,4 @@ async function create(data) {
     }
 }
 
-module.exports = {
-    findOne,
-    create
-};
+module.exports = { findOne, create };

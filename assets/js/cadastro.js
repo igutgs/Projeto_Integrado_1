@@ -4,7 +4,6 @@ document.getElementById('cep').addEventListener('blur', async function() {
     
     if (cep.length === 8) {
         const response = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
-        
         const data = await response.json();
         
         if (!data.erro) {
@@ -20,6 +19,8 @@ document.getElementById('cep').addEventListener('blur', async function() {
 
 //validação de formulário para envio
 document.querySelector('form').addEventListener('submit', function(e) {
+    e.preventDefault();
+
     let bairro = document.getElementById('bairro').value;
     let cidade = document.getElementById('cidade').value;
     let uf = document.getElementById('uf').value;
@@ -27,10 +28,19 @@ document.querySelector('form').addEventListener('submit', function(e) {
     if (!bairro || !cidade || !uf) {
         e.preventDefault();
         alert('Por favor, complete o CEP corretamente ou preencha os campos manualmente');
+        return;
     }
 });
 
-//feedback (se for legal, se der erro zuo)
+let senha = document.getElementById('senha').value;
+    let confirmarSenha = document.getElementById('confirmarSenha').value;
+
+    if (senha !== confirmarSenha) {
+        alert('As senhas não coincidem!');
+        return;
+    }
+
+//feedback 
 document.querySelector('form').addEventListener('submit', async function(e) {
     e.preventDefault();
     
