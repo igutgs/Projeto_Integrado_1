@@ -1,8 +1,5 @@
-
-
 document.addEventListener('DOMContentLoaded', () => {
-    
-    
+      
     const header = document.querySelector('.header');
     
     window.addEventListener('scroll', () => {
@@ -18,8 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
             header.style.position = 'absolute';
         }
     });
-
-    
+ 
     const observerOptions = {
         threshold: 0.1
     };
@@ -32,7 +28,6 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }, observerOptions);
-
    
     const animatedElements = document.querySelectorAll('.card-simple, .card-hover, .section h2');
     
@@ -43,7 +38,6 @@ document.addEventListener('DOMContentLoaded', () => {
         revealObserver.observe(el);
     });
 
-   
     const menuLinks = document.querySelectorAll('.menu a[href^="#"]');
 
     menuLinks.forEach(link => {
@@ -61,7 +55,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    
     const heroBtn = document.querySelector('.btn');
     if (heroBtn) {
         heroBtn.addEventListener('click', () => {
@@ -73,7 +66,5 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
     }
-
-    
     
 });
