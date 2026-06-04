@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academia | Transforme seu Corpo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/ALUNOS.css">
+    <style>
+        
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <nav class="nav container">
+        <a href="../index.html" class="logo">
+          <img src="../assets/images/logo.png" alt="Logo Academia" class="LogoImg">
+        </a>
+        <ul class="menu">
+            <li><a href="../index.html">Sobre nós</a></li>
+            <li><a href="UNIDADES.html">Unidades</a></li>
+            <li><a href="MODALIDADES.html">Modalidades</a></li>
+            <li><a href="PLANOS.html" class="active">Planos</a></li>
+            <li><a href="CONTATOS.html">Contatos</a></li>
+            <li><a href="LOGIN.html" class="highlight">Seja nosso aluno</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="MainContent">
+    <div class="container">
+        <div class="UserPerfil">
+            <div class="UserInfo">
+                <i class="fas fa-user-circle UserIcon"></i>
+                <div class="UserText">
+                    <h1>BEM VINDO USUÁRIO</h1>
+                    <p>SEU PLANO: <strong>PLANO GOLD</strong></p>
+                    <a href="#" class="ChangePlan" onclick="document.getElementById('modalAlterarTreino').style.display='flex'; return false;">Alterar plano de treino</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="TreinoCard">
+            <h2>ROTINA SEMANAL DE TREINOS:</h2>
+            <div class="DayList">
+                <div class="DayItem"><label>Segunda - feira:</label><div class="EstaticBox">--</div></div>
+                <div class="DayItem"><label>Terça - feira:</label><div class="EstaticBox">--</div></div>
+                <div class="DayItem"><label>Quarta - feira:</label><div class="EstaticBox">--</div></div>
+                <div class="DayItem"><label>Quinta - feira:</label><div class="EstaticBox">--</div></div>
+                <div class="DayItem"><label>Sexta - feira:</label><div class="EstaticBox">--</div></div>
+                <div class="DayItem"><label>Sábado:</label><div class="EstaticBox">--</div></div>
+                <div class="DayItem"><label>Domingo:</label><div class="EstaticBox">--</div></div>
+            </div>
+            <button type="button" class="BtnAlter">Alterar Treino</button>
+        </div>
+
+        <div class="imcCard">
+            <div class="imcGrid">
+                <div class="imcInputs">
+                    <h3>CALCULO DE IMC:</h3>
+                    <div class="InputGroup">
+                        <label>Sua altura (ex: 1.75):</label>
+                        <div class="EstaticBox">--</div>
+                    </div>
+                    <div class="InputGroup">
+                        <label>Seu peso (kg):</label>
+                        <div class="EstaticBox">--</div>
+                    </div>
+                </div>
+                <div class="imcResult">
+                    <label>Seu IMC:</label>
+                    <div id="ResultadoImc" class="ResultBox">--</div>
+                    <button type="button" class="BtnCalc">Calcular</button>
+                    <button type="button" class="BtnCalc" style="margin-top:8px; background:#555;" onclick="abrirModalImc()">Atualizar dados</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+
+<div id="modalTreino" class="Modal" onclick="if(event.target===this)fecharModal()">
+    <div class="ModalBox">
+        <div class="ModalHeader">
+            <h2 id="modalTitulo">Treino</h2>
+            <button class="ModalClose" onclick="fecharModal()">✕</button>
+        </div>
+        <div id="modalCorpo"></div>
+    </div>
+</div>
+
+
+<div id="modalImc" class="Modal" onclick="if(event.target===this)fecharModalImc()">
+    <div class="ModalBox">
+        <div class="ModalHeader">
+            <h2>Recalcular IMC</h2>
+            <button class="ModalClose" onclick="fecharModalImc()">✕</button>
+        </div>
+        <label class="ModalLabel">Altura (ex: 1.75)</label>
+        <input type="text" id="imcAlturaInput" class="ModalInput" placeholder="Ex: 1.75">
+        <label class="ModalLabel">Peso (kg)</label>
+        <input type="text" id="imcPesoInput" class="ModalInput" placeholder="Ex: 80.5">
+        <div id="imcResultadoModal" class="ImcResultadoModal"></div>
+        <button class="ModalBtn" id="btnRecalcularImc">Calcular IMC</button>
+    </div>
+</div>
+
+
+<div id="modalAlterarTreino" class="Modal" onclick="if(event.target===this)fecharModalAlterarTreino()">
+    <div class="ModalBox">
+        <div class="ModalHeader">
+            <h2>Alterar Plano de Treino</h2>
+            <button class="ModalClose" onclick="fecharModalAlterarTreino()">✕</button>
+        </div>
+
+        <label class="ModalLabel">NÍVEL NA ACADEMIA</label>
+        <select id="novoNivel" class="ModalInput">
+            <option value="">Selecione...</option>
+            <option value="iniciante">Iniciante</option>
+            <option value="intermediario">Intermediário</option>
+            <option value="avancado">Avançado</option>
+        </select>
+
+        <label class="ModalLabel">INTENSIDADE DE TREINO</label>
+        <select id="novaIntensidade" class="ModalInput">
+            <option value="">Selecione...</option>
+            <option value="leve">Leve</option>
+            <option value="moderado">Moderado</option>
+            <option value="intenso">Intenso</option>
+        </select>
+
+        <label class="ModalLabel">DIAS DE TREINO</label>
+        <div class="CheckboxGroup">
+            <label><input type="checkbox" name="novosDias" value="Segunda"> Segunda</label>
+            <label><input type="checkbox" name="novosDias" value="Terça"> Terça</label>
+            <label><input type="checkbox" name="novosDias" value="Quarta"> Quarta</label>
+            <label><input type="checkbox" name="novosDias" value="Quinta"> Quinta</label>
+            <label><input type="checkbox" name="novosDias" value="Sexta"> Sexta</label>
+            <label><input type="checkbox" name="novosDias" value="Sábado"> Sábado</label>
+            <label><input type="checkbox" name="novosDias" value="Domingo"> Domingo</label>
+        </div>
+
+        <button class="ModalBtn" onclick="salvarNovoTreino()">SALVAR NOVO PLANO</button>
+    </div>
+</div>
+
+<footer id="contato" class="footer">
+    <div class="container footerGrid">
+        <div class="footerContatos">
+            <h3>Contatos</h3>
+            <div class="contatosIcons">
+                <a href="" title="E-mail"><i class="fas fa-envelope"></i></a>
+                <a href="tel:+5511999999999" title="Telefone"><i class="fas fa-phone"></i></a>
+                <a href="" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+            </div>
+        </div>
+        <div class="footerText">
+            <p>A nossa missão é proporcionar saúde e bem-estar através da atividade física guiada.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="../assets/js/NavBar.js"></script>
+<script src="../assets/js/alunos.js"></script>
+</body>
+</html>
