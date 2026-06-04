@@ -1,14 +1,17 @@
-
-
 /* =========================================
    VARIÁVEIS DE CORES
    ========================================= */
 :root {
-    --color-primary: #ff0000;    /* Vermelho vibrante (Destaques) */
-    --color-secondary: #ae0000;  /* Vermelho médio (Hover/Botões) */
-    --color-tertiary: #630000;   /* Vermelho escuro */
-    --color-dark: #220000;       /* Vinho profundo (Seções) */
-    --color-black: #000000;      /* Preto puro (Fundo principal) */
+    --color-primary: #ff0000;
+    /* Vermelho vibrante (Destaques) */
+    --color-secondary: #ae0000;
+    /* Vermelho médio (Hover/Botões) */
+    --color-tertiary: #630000;
+    /* Vermelho escuro */
+    --color-dark: #220000;
+    /* Vinho profundo (Seções) */
+    --color-black: #000000;
+    /* Preto puro (Fundo principal) */
     --color-white: #ffffff;
     --color-gray: #bbbbbb;
 }
@@ -43,8 +46,8 @@ body {
 /* =========================================
    HEADER (MENU)
    ========================================= */
-   .header {
-    background: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent);
+.header {
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent);
     padding: 30px 0;
     position: absolute;
     width: 100%;
@@ -72,15 +75,15 @@ body {
 }
 
 .logo-img {
-    height: 70px; 
-    width: auto;  
+    height: 70px;
+    width: auto;
     display: block;
     transition: transform 0.3s ease;
     margin-left: -20px;
 }
 
 .logo-img:hover {
-    transform: scale(1.05); 
+    transform: scale(1.05);
 }
 
 .menu {
@@ -115,22 +118,24 @@ body {
 }
 
 /* =========================================
-   HERO SECTION
+   CENTRO
    ========================================= */
 .centro {
     width: 100%;
-    height: 100vh; 
-     background-image:  url('../images/treino.jpg.jpeg');  
+    height: 100vh;
+    background-image: url('../images/treino.jpg.jpeg');
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
-    
+
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
-    position: relative; 
-};
+    position: relative;
+}
+
+;
 
 
 
@@ -165,7 +170,7 @@ body {
    CARDS
    ========================================= */
 .dark-grey {
-    background-color: var(--color-dark); 
+    background-color: var(--color-dark);
     min-height: 100vh;
 }
 
@@ -177,9 +182,9 @@ body {
 }
 
 .card {
-    width:  300px;
+    width: 300px;
     height: 620px;
-    background-color:var(--color-black);
+    background-color: var(--color-black);
     border-radius: 15px;
     overflow: hidden;
     position: relative;
@@ -195,7 +200,7 @@ body {
 }
 
 .card-tittle {
-    background-color: var(--color-secondary) ;
+    background-color: var(--color-secondary);
     padding: 30px 10px;
     text-align: center;
     transition: 0.5s;
@@ -204,10 +209,10 @@ body {
 .card-tittle h3 {
     color: var(--color-white);
     font-size: 1.7rem;
-  
+
 }
 
-.card-icones { 
+.card-icones {
     display: flex;
     justify-content: space-around;
     padding: 5px 15px;
@@ -222,7 +227,7 @@ body {
 
 .card-item i {
     font-size: 22px;
-    margin-bottom: 2px;         
+    margin-bottom: 2px;
     color: var(--color-white);
 }
 
@@ -235,7 +240,7 @@ body {
 .card-item span {
     font-size: 0.9rem;
     font-weight: bold;
-    color : var(--color-white);
+    color: var(--color-white);
     margin-top: 0.5px;
 }
 
@@ -281,7 +286,7 @@ body {
    FOOTER E ÍCONES
    ========================================= */
 .footer {
-    background-color: var(--color-black); 
+    background-color: var(--color-black);
     padding: 80px 0;
     border-top: 1px solid var(--color-dark);
 }

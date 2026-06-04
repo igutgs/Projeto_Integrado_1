@@ -1,12 +1,12 @@
-CREATE DATABASE strongFitAcademia;
+/*CREATE DATABASE strongFitAcademia;
 USE strongFitAcademia;
-
+*/
 
 -- Tabela aluno 
 CREATE TABLE Aluno (
     idAluno NUMBER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     nome VARCHAR(150),
-    dataNas DATE,
+    data_nascimento DATE,
     cpf VARCHAR(14),
     rg VARCHAR(20),
     telefone VARCHAR(20),
@@ -15,36 +15,60 @@ CREATE TABLE Aluno (
     logradouro VARCHAR(100),
     numero VARCHAR(10),
     complemento VARCHAR(50),
+    bairro VARCHAR(100),
+    cidade VARCHAR(100),
+    uf VARCHAR(10),
     nivelTreino VARCHAR(50),
-    qtdTreino NUMBER
+    qtdTreino NUMBER,
+    senha VARCHAR(255),
+    altura NUMBER(5,2);,
+    peso NUMBER(5,2);,
+    tempo VARCHAR(50),
+    dias NUMBER(1),
+    diassemana VARCHAR(100 BYTE)
 );
 
--- Tabela Treinador
-CREATE TABLE Treinador (
-    idTreinador NUMBER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    nome VARCHAR(150),
-    cpf VARCHAR(14),
-    telefone VARCHAR(20),
-    email VARCHAR(100),
-    cref VARCHAR(20),
-    cep VARCHAR(10),
-    rua VARCHAR(100),
-    numero VARCHAR(10)
+CREATE TABLE Assinatura (
+    idAssinatura NUMBER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    idAluno      NUMBER NOT NULL,
+    plano        VARCHAR2(20) NOT NULL,
+    formaPgto    VARCHAR2(20) NOT NULL,
+    diaPgto      NUMBER(2)    NOT NULL,
+    dataInicio   DATE         DEFAULT SYSDATE,
+    CONSTRAINT fk_assinatura_aluno FOREIGN KEY (idAluno) REFERENCES Aluno(idAluno)
 );
 
--- Tabela de exercicios
+CREATE TABLE Solicitacao (
+    idSolicitacao NUMBER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    nome          VARCHAR2(100) NOT NULL,
+    email         VARCHAR2(254) NOT NULL,
+    cpf           VARCHAR2(20),
+    unidade       VARCHAR2(100),
+    mensagem      VARCHAR2(1000) NOT NULL,
+    dataCriacao   DATE DEFAULT SYSDATE
+);
+
+
+CREATE TABLE Playlist (
+    idPlaylist  NUMBER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    musica      VARCHAR2(200) NOT NULL,
+    unidade     VARCHAR2(100),
+    dataCriacao DATE DEFAULT SYSDATE
+);
+
+
 CREATE TABLE exercicio(
     idExc NUMBER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     nome VARCHAR(150),
     grupoMusc VARCHAR(50)
 );
--- Tabela treino 
+
 CREATE TABLE treino(
     idTreino NUMBER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     nome VARCHAR(100)
 
 );
--- tabela qtd de series, rep e descanso
+
 CREATE TABLE protTreino(
     idTreino NUMBER,
     idExc NUMBER,
@@ -66,17 +90,6 @@ CREATE TABLE ficha (
     FOREIGN KEY (idTreino) REFERENCES Treino(idTreino)
 );
 -- inserts 
--- aluno
-INSERT INTO Aluno
-(nome, dataNas, cpf, rg, telefone, email, cep, logradouro, numero, complemento, nivelTreino, qtdTreino)
-values('Fulana', to_date('2004-06-15', 'YYYY-MM-DD'), '123.456.789-00', '1234567', '11999999999', 'funala@gmmail.com', '00000-000', 'Rua Floral', '123', 'Casa','N2', 5);
-
--- treinador 
-INSERT INTO Treinador
-(nome, cpf, telefone, email, cref, cep, rua, numero)
-values
-('Ciclano', '987.654.321-00', '1188888888', 'ciclano@gamil.com','CREF12345','00000-000', 'Rua da cerejeira', '234');
-
 -- peito 
 INSERT INTO exercicio (nome, grupoMusc) values ('Supino Reto (Barra)','Peito');
 INSERT INTO exercicio (nome, grupoMusc) values ('Supino Reto (Halteres)','Peito');
